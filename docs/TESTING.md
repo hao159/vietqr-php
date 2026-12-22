@@ -26,3 +26,8 @@ On local PHP 8.4.28 with BaconQrCode 3.1.1 (no GD/Imagick), the updated suite pa
 The independent image suite passed 30 plain decodes plus 112 styled decodes (seven synthetic transfer payloads, four styling configurations, two scales, both PNG and actual SVG rasterized by librsvg 2.60.0). ZBar 0.23.93 decoded the expected payload each time, and Python independently checked CRC16, colored frame, uninterrupted four-module white quiet zone, white logo margin and exact QR alignment patterns. The actual SVG documentation preview and PNG produced identical RGB pixels after rasterization.
 
 The branded outputs have high error correction and intentionally leave alignment patterns uncovered. This is not a claim of banking-app acceptance or a guarantee for arbitrary physical print/camera conditions. No banking transaction was made. Use a plain QR if a target reader struggles with a logo.
+
+
+## Optional payment details
+
+The new card checks use synthetic account/card identifiers, including a static code, virtual account, large 13-digit amount and long memo. They cover independently toggled fields, omitted values, exact string formatting, valid Vietnamese diacritics (including decomposed input), unsupported/control characters, input bounds, immutable rendering, and safe caller-provided bank-logo bytes. The image manifest contains two scales with and without logo/border. All 56 additional PNG/SVG files must decode to the same original payload in CI; the Python checker compares each original QR pixel region exactly and verifies the surrounding horizontal padding. No font extension or online lookup is needed at runtime. Physical banking readers still require separate verification.

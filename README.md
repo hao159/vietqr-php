@@ -113,6 +113,49 @@ php examples/render-styled-sample.php
 # build/demo/vietqr-styled-demo.png và build/demo/vietqr-styled-demo.svg
 ```
 
+## Hiển thị thông tin dưới QR (tùy chọn)
+
+![Thẻ QR có thông tin chuyển khoản, sinh trực tiếp từ PHP](docs/assets/vietqr-details-demo.png)
+
+[Ảnh SVG](docs/assets/vietqr-details-demo.svg). Mã mẫu dùng số tài khoản giả toàn số 0; không chuyển tiền.
+
+```php
+$qr = VietQR::create('VCB', '000000000000000', 123123, 'DEMO HD123')
+    ->withDetails('NGUYỄN VĂN A');
+echo $qr->dataUrl();
+```
+
+Mặc định khi gọi `withDetails()`, hiển thị các trường có sẵn: tên ngân hàng, số tài khoản/thẻ, số tiền, nội dung và tên chủ tài khoản (nếu truyền). Mỗi trường có thể tắt riêng:
+
+```php
+$qr = VietQR::create('VCB', '000000000000000', 123123, 'DEMO HD123')
+    ->withDetails('NGUYỄN VĂN A', [
+        'bankName' => true,
+        'accountName' => true,
+        'accountNo' => true,
+        'amount' => true,
+        'addInfo' => false,
+        // 'bankLogo' => file_get_contents('logo-ngan-hang.png'), // tùy chọn, PNG bạn có quyền dùng
+    ]);
+```
+
+Kết hợp với `withLogo()` và `withBorder()` nếu cần. Không gọi `withDetails()` thì ảnh QR mặc định giữ nguyên; các giá trị bị thiếu tự ẩn. Tên chủ tài khoản chỉ là chữ người dùng cung cấp (tiếng Việt/ASCII, tối đa 100 ký tự), không được ngân hàng xác thực và không đổi payload. Logo ngân hàng dưới QR nhận bytes PNG hợp lệ từ caller, không tải URL tự động. Mã QR và vùng trắng 4 module được giữ nguyên; phần thông tin nối phía dưới, kích thước ảnh có thể tăng. Tên ngân hàng tra từ danh mục local. PNG và SVG (QR vector, phần chữ raster ổn định) không cần GD, Imagick, font hệ thống hay mạng. Font hiển thị có [giấy phép riêng](data/fonts/LICENSE-DejaVu.txt).
+
+
+Tên ngân hàng đầy đủ và tham chiếu logo có ngay trong danh mục offline (78 thương hiệu/tổ chức, 77 BIN duy nhất):
+
+```php
+$banks = VietQR::banks();
+echo $banks->fullName('VCB');
+echo $banks->logoUrl('VCB'); // PNG ngang, URL nguồn hoặc null
+echo $banks->logoUrl('VCB', 'circle', 'svg'); // logo tròn nếu có
+```
+
+Thư viện không đóng gói artwork logo bên thứ ba, không tự tải URL. Nếu nhúng logo vào QR, tải bản được phép sử dụng trước rồi truyền PNG bytes vào `withLogo()` hoặc `withDetails(..., ['bankLogo' => $bytes])`. Xem [danh mục và nguồn](data/README.md).
+
+Tự tạo ảnh minh họa: `php examples/render-details-sample.php`.
+
+
 ## Chuyển từ API cũ
 
 Trước đây phải gọi POST với JSON body, giờ có thể truyền nguyên mảng PHP vào `VietQR::generateQR()`:

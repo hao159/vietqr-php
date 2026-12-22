@@ -12,6 +12,7 @@ final class BankDirectory
 {
     private array $entries = [];
     private array $aliases = [];
+    private array $metadata = [];
 
     /**
      * @param array<int,array{bin:string,code:string,name:string,aliases?:string[]}> $entries
@@ -59,6 +60,11 @@ final class BankDirectory
             }
             $data = json_decode($json, true, 32, JSON_THROW_ON_ERROR);
             $directory = new self($data);
+            $metadata = file_get_contents(__DIR__ . '/../data/bank-metadata.json');
+            if ($metadata === false) {
+                throw new \RuntimeException('Bundled bank metadata is missing.');
+            }
+            $directory->metadata = json_decode($metadata, true, 32, JSON_THROW_ON_ERROR);
         }
 
         return $directory;
@@ -103,6 +109,60 @@ final class BankDirectory
         }
 
         return $entry['bin'];
+    }
+
+    /**
+     * Display name from the local metadata snapshot. It is not a live legal
+     * identity or account verification. Custom directories retain their names.
+     */
+    public function fullName($bank): ?string
+    {
+        $entry = $this->find($bank);
+        if ($entry === null) {
+            return null;
+        }
+        return $this->metadataFor($bank, $entry['bin'])['fullName'] ?? $entry['name'];
+    }
+
+    /**
+     * Optional references to the asset publisher, not bundled logo artwork.
+     * Unknown entries or custom directories without metadata return null.
+     * No URL is fetched or used by QR rendering.
+     *
+     * @return array{rectangle:array{png:?string,svg:?string},circle:array{png:?string,svg:?string}}|null
+     */
+    public function logos($bank): ?array
+    {
+        $entry = $this->find($bank);
+        return $entry === null ? null : ($this->metadataFor($bank, $entry['bin'])['logos'] ?? null);
+    }
+
+    /**
+     * Get an optional external logo reference. Use only a permitted local copy
+     * of the PNG bytes for withLogo(); do not pass a URL into the QR renderer.
+     */
+    public function logoUrl($bank, $shape = 'rectangle', $format = 'png'): ?string
+    {
+        if (!in_array($shape, ['rectangle', 'circle'], true)) {
+            throw new ValidationException('logoShape', 'Choose rectangle or circle.');
+        }
+        if (!in_array($format, ['png', 'svg'], true)) {
+            throw new ValidationException('logoFormat', 'Choose png or svg.');
+        }
+        return $this->logos($bank)[$shape][$format] ?? null;
+    }
+
+    /** @internal A BIN alone cannot distinguish co-branded wallets. */
+    private function metadataFor($bank, string $bin): array
+    {
+        $metadata = $this->metadata[$bin] ?? [];
+        // Preserve the explicitly chosen brand if it is an exact known variant.
+        // Resolving a numeric BIN yields only the canonical organisation's data.
+        if (isset($metadata['variants']) && is_string($bank) && !preg_match('/\A[0-9]{6}\z/D', $bank)) {
+            $alias = self::alias($bank);
+            return $metadata['variants'][$alias] ?? $metadata;
+        }
+        return $metadata;
     }
 
     private static function alias($value): string

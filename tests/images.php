@@ -63,3 +63,21 @@ foreach ($samples as $name => $qr) {
 }
 file_put_contents($dir . '/styled-manifest.json', json_encode($styledManifest, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
 echo 'Generated ' . count($styledManifest) * 2 . " styled test images.\n";
+
+// Optional details cards with text below the intact QR; source names are dummy.
+$detailsManifest = [];
+foreach ($samples as $name => $qr) {
+    foreach ([2, 8] as $scale) {
+        foreach ([false, true] as $branding) {
+            $plain = $branding ? $qr->withLogo($logo)->withBorder('#145C58', 2) : $qr;
+            $decorated = $plain->withDetails('NGUYỄN VĂN A', $branding ? ['bankLogo'=>$logo] : []);
+            $base = 'details-' . $name . '-' . $scale . '-' . ($branding ? 'branded' : 'plain');
+            file_put_contents($dir . '/' . $base . '.png', $decorated->png($scale));
+            file_put_contents($dir . '/' . $base . '.svg', $decorated->svg($scale));
+            file_put_contents($dir . '/' . $base . '-original.png', $plain->png($scale));
+            $detailsManifest[$base] = $qr->payload();
+        }
+    }
+}
+file_put_contents($dir . '/details-manifest.json', json_encode($detailsManifest, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
+echo 'Generated ' . count($detailsManifest) * 2 . " details card images.\n";

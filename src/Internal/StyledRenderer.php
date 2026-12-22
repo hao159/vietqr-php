@@ -128,13 +128,21 @@ final class StyledRenderer
             $boxStart + intdiv($boxPixels - $height, 2), $width, $height, $rows];
     }
 
-    public static function svg(ByteMatrix $matrix, int $scale, ?LogoImage $logo, int $percent, ?string $borderColor, int $border): string
+    public static function svg(ByteMatrix $matrix, int $scale, ?LogoImage $logo, int $percent, ?string $borderColor, int $border, array $details = []): string
     {
         $n = $matrix->getWidth();
         $side = ($n + 2 * (Renderer::QUIET_ZONE + $border)) * $scale;
         $borderPx = $border * $scale;
+        $cardWidth = $details ? DetailsRenderer::width($side) : $side;
+        $footer = $details ? DetailsRenderer::render($details, $cardWidth) : [];
+        $cardHeight = $side + count($footer);
+        $offset = intdiv($cardWidth - $side, 2);
         $svg = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'
-            . $side . '" height="' . $side . '" viewBox="0 0 ' . $side . ' ' . $side . '">';
+            . $cardWidth . '" height="' . $cardHeight . '" viewBox="0 0 ' . $cardWidth . ' ' . $cardHeight . '">';
+        if ($footer) {
+            $svg .= '<rect width="' . $cardWidth . '" height="' . $cardHeight . '" fill="#fff"/>'
+                . '<g transform="translate(' . $offset . ' 0)">';
+        }
         if ($borderColor !== null) {
             $svg .= '<rect width="' . $side . '" height="' . $side . '" fill="' . $borderColor . '"/>';
         }
@@ -150,10 +158,14 @@ final class StyledRenderer
             $svg .= '<image x="' . $x . '" y="' . $y . '" width="' . $width . '" height="' . $height
                 . '" xlink:href="data:image/png;base64,' . base64_encode(self::pngRgb($width, $height, $rows)) . '"/>';
         }
+        if ($footer) {
+            $svg .= '</g><image x="0" y="' . $side . '" width="' . $cardWidth . '" height="' . count($footer)
+                . '" xlink:href="data:image/png;base64,' . base64_encode(self::pngRgb($cardWidth, count($footer), $footer)) . '"/>';
+        }
         return $svg . '</svg>';
     }
 
-    public static function png(ByteMatrix $matrix, int $scale, ?LogoImage $logo, int $percent, ?string $borderColor, int $border): string
+    public static function png(ByteMatrix $matrix, int $scale, ?LogoImage $logo, int $percent, ?string $borderColor, int $border, array $details = []): string
     {
         $n = $matrix->getWidth();
         $side = ($n + 2 * (Renderer::QUIET_ZONE + $border)) * $scale;
@@ -190,6 +202,23 @@ final class StyledRenderer
             }
         }
         $rows = array_merge($rows, array_fill(0, Renderer::QUIET_ZONE * $scale, $quietRow), array_fill(0, $borderPx, $outerRow));
+
+        if ($details) {
+            $cardWidth = DetailsRenderer::width($side);
+            $left = intdiv($cardWidth - $side, 2);
+            $right = $cardWidth - $side - $left;
+            if ($left || $right) {
+                $l = str_repeat("\xff", $left * 3);
+                $r = str_repeat("\xff", $right * 3);
+                foreach ($rows as &$row) {
+                    $row = $l . $row . $r;
+                }
+                unset($row);
+            }
+            $rows = array_merge($rows, DetailsRenderer::render($details, $cardWidth));
+
+            return self::pngRgb($cardWidth, count($rows), $rows);
+        }
 
         return self::pngRgb($side, $side, $rows);
     }

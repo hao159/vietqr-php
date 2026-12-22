@@ -6,6 +6,7 @@ namespace Hao159\VietQR;
 
 use BaconQrCode\Encoder\ByteMatrix;
 use Hao159\VietQR\Internal\Renderer;
+use Hao159\VietQR\Internal\DetailsRenderer;
 use Hao159\VietQR\Internal\LogoImage;
 use Hao159\VietQR\Internal\StyledRenderer;
 use Hao159\VietQR\Internal\TransferPayload;
@@ -20,6 +21,7 @@ final class QrCode
     private int $logoPercent = StyledRenderer::MAX_LOGO_PERCENT;
     private ?string $borderColor = null;
     private int $borderWidth = 0;
+    private array $details = [];
 
     private function __construct(string $payload, array $parsed)
     {
@@ -74,6 +76,19 @@ final class QrCode
         return $qr;
     }
 
+    /**
+     * Show optional human-readable transfer details below the QR. The name
+     * is supplied by the caller, never checked with a bank or added to the payload.
+     * Each field can be disabled with a boolean option.
+     */
+    public function withDetails($accountName = null, array $options = []): self
+    {
+        $qr = clone $this;
+        $qr->details = DetailsRenderer::fields($this->parsed, $accountName, $options);
+
+        return $qr;
+    }
+
     private function matrix(): ByteMatrix
     {
         if ($this->matrix === null) {
@@ -88,8 +103,8 @@ final class QrCode
     {
         $scale = Renderer::scale($scale);
 
-        if ($this->logo !== null || $this->borderColor !== null) {
-            return StyledRenderer::png($this->matrix(), $scale, $this->logo, $this->logoPercent, $this->borderColor, $this->borderWidth);
+        if ($this->logo !== null || $this->borderColor !== null || $this->details !== []) {
+            return StyledRenderer::png($this->matrix(), $scale, $this->logo, $this->logoPercent, $this->borderColor, $this->borderWidth, $this->details);
         }
 
         return Renderer::png($this->matrix(), $scale);
@@ -99,8 +114,8 @@ final class QrCode
     {
         $scale = Renderer::scale($scale);
 
-        if ($this->logo !== null || $this->borderColor !== null) {
-            return StyledRenderer::svg($this->matrix(), $scale, $this->logo, $this->logoPercent, $this->borderColor, $this->borderWidth);
+        if ($this->logo !== null || $this->borderColor !== null || $this->details !== []) {
+            return StyledRenderer::svg($this->matrix(), $scale, $this->logo, $this->logoPercent, $this->borderColor, $this->borderWidth, $this->details);
         }
 
         return Renderer::svg($this->matrix(), $scale);

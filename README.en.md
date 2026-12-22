@@ -92,6 +92,50 @@ php examples/render-styled-sample.php
 # build/demo/vietqr-styled-demo.png and build/demo/vietqr-styled-demo.svg
 ```
 
+## Optional payment details below the QR
+
+![Actual PHP-generated QR payment card](docs/assets/vietqr-details-demo.png)
+
+[SVG output](docs/assets/vietqr-details-demo.svg). All-zero recipient is synthetic; do not transfer money.
+
+```php
+$qr = VietQR::create('VCB', '000000000000000', 123123, 'DEMO HD123')
+    ->withDetails('NGUYỄN VĂN A');
+echo $qr->dataUrl();
+```
+
+Calling `withDetails()` enables the available fields (bank name, account/card number, amount, memo and caller-supplied account holder). Toggle each independently:
+
+```php
+$qr = VietQR::create('VCB', '000000000000000', 123123, 'DEMO HD123')
+    ->withDetails('NGUYỄN VĂN A', [
+        'bankName' => true,
+        'accountName' => true,
+        'accountNo' => true,
+        'amount' => true,
+        'addInfo' => false,
+        // 'bankLogo' => file_get_contents('bank-logo.png'), // optional licensed local PNG
+    ]);
+```
+
+Combine with `withLogo()` and `withBorder()`. Omit `withDetails()` to keep the original image; absent fields are hidden. Account holder text is caller-supplied, never bank-verified, supports Vietnamese/ASCII up to 100 characters, and never changes the payload. Optional bank-logo PNG bytes are supplied by the caller: URLs are not fetched. The original QR pixels and four-module quiet zone are retained, with an additional panel below and wider canvas if needed. Local bank metadata supplies the bank name. PNG and SVG (vector QR plus consistently rasterized footer) require no GD, system fonts, Imagick or network. The bundled display glyphs have a [separate font license](data/fonts/LICENSE-DejaVu.txt).
+
+
+The offline directory includes full display names and logo source references (78 brands/institutions, 77 distinct BINs):
+
+```php
+$banks = VietQR::banks();
+echo $banks->fullName('VCB');
+echo $banks->logoUrl('VCB'); // horizontal PNG reference, or null
+echo $banks->logoUrl('VCB', 'circle', 'svg'); // round logo if available
+```
+
+Third-party logo artwork is not bundled or automatically downloaded. Obtain a permitted PNG locally and pass its bytes to `withLogo()` or `withDetails(..., ['bankLogo' => $bytes])`. See [directory sources](data/README.md).
+
+Regenerate: `php examples/render-details-sample.php`.
+
+
+
 ## Retired API migration
 
 ```php

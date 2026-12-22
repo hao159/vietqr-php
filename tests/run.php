@@ -230,5 +230,7 @@ for ($i = 0; $i < 128; ++$i) {
 }
 
 require __DIR__ . '/logo.php';
+require __DIR__ . '/details.php';
+require __DIR__ . '/bank-metadata.php';
 
 fwrite(STDOUT, "PASS: $tests checks\n");

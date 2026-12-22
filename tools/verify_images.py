@@ -199,3 +199,55 @@ with tempfile.TemporaryDirectory() as tmp:
                        check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         scan(output, payload)
 print(f"PASS: {len(styled)*2} styled PNG/SVG decodes, frame/quiet-zone/center/alignment geometry and CRC")
+
+
+def png_rgb_rows(path):
+    raw = path.read_bytes()
+    assert raw[:8] == b"\x89PNG\r\n\x1a\n"
+    offset, compressed = 8, b""
+    while offset < len(raw):
+        size = struct.unpack_from(">I", raw, offset)[0]
+        typ = raw[offset+4:offset+8]
+        data = raw[offset+8:offset+8+size]
+        assert struct.unpack_from(">I", raw, offset+8+size)[0] == (binascii.crc32(typ + data) & 0xffffffff)
+        if typ == b"IHDR":
+            width, height, depth, color, compression, filter_method, interlace = struct.unpack(">IIBBBBB", data)
+            assert (depth, compression, filter_method, interlace) == (8, 0, 0, 0)
+            assert color in (0, 2)
+        elif typ == b"IDAT":
+            compressed += data
+        offset += size + 12
+    channels = 3 if color == 2 else 1
+    stride = width * channels + 1
+    pixels = zlib.decompress(compressed)
+    assert len(pixels) == height * stride
+    rows = []
+    for y in range(height):
+        assert pixels[y*stride] == 0
+        row = pixels[y*stride+1:(y+1)*stride]
+        rows.append(row if channels == 3 else b"".join(bytes([value])*3 for value in row))
+    return width, height, rows
+
+detail_cards = json.loads((folder / "details-manifest.json").read_text())
+with tempfile.TemporaryDirectory() as tmp:
+    for name, payload in detail_cards.items():
+        png, svg = folder/(name+".png"), folder/(name+".svg")
+        ow, oh, original = png_rgb_rows(folder/(name+"-original.png"))
+        w, h, rows = png_rgb_rows(png)
+        assert w >= ow and h > oh
+        x = (w-ow)//2
+        for y in range(oh):
+            assert rows[y][:x*3] == b"\xff"*x*3
+            assert rows[y][x*3:(x+ow)*3] == original[y], (name, "QR pixel changed")
+            assert rows[y][(x+ow)*3:] == b"\xff"*(w-x-ow)*3
+        scan(png, payload)
+        root = ET.fromstring(svg.read_text())
+        assert int(root.attrib['width']) == w and int(root.attrib['height']) == h
+        ns = "{http://www.w3.org/2000/svg}"
+        assert all(link.attrib["{http://www.w3.org/1999/xlink}href"].startswith("data:image/png;base64,")
+                   for link in root.iter(ns+"image"))
+        output = Path(tmp)/(name+".png")
+        subprocess.run([args.rsvg, "-b", "white", "-o", str(output), str(svg)],
+                       check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        scan(output, payload)
+print(f"PASS: {len(detail_cards)*2} details PNG/SVG decodes and unchanged original QR pixels")

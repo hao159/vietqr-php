@@ -60,7 +60,7 @@ header('Cache-Control: no-store');
 echo $qr->png();
 ```
 
-Ảnh mặc định là QR vuông trắng/đen, có vùng trống 4 module, độ phân giải nguyên pixel. Truyền số nguyên 2–16 vào `png($scale)`, `svg($scale)` hoặc `dataUrl('png', $scale)` để đổi pixel/module. Kích thước ảnh phụ thuộc độ dài payload. Không chèn logo làm giảm khả năng quét.
+Ảnh mặc định là QR vuông trắng/đen, có vùng trống 4 module, độ phân giải nguyên pixel. Truyền số nguyên 2–16 vào `png($scale)`, `svg($scale)` hoặc `dataUrl('png', $scale)` để đổi pixel/module. Kích thước ảnh phụ thuộc độ dài payload. Mặc định không có logo hay viền; tùy chọn trang trí ở dưới.
 
 ### Ảnh QR thật được tạo bởi thư viện
 
@@ -76,6 +76,41 @@ echo $qr->png();
 ```bash
 php examples/render-sample.php
 # build/demo/vietqr-demo.png và build/demo/vietqr-demo.svg
+```
+
+## Gắn logo ở giữa và thêm viền
+
+![QR mẫu có logo và viền tùy chỉnh, sinh trực tiếp từ PHP](docs/assets/vietqr-styled-demo.png)
+
+Ảnh trên được sinh và quét kiểm tra từ cùng payload thử nghiệm (tài khoản toàn số 0, **không chuyển tiền**). [Bản SVG](docs/assets/vietqr-styled-demo.svg).
+
+```php
+$qr = VietQR::create('VCB', '000000000000000', 150000, 'DEMO HD123');
+
+$styled = $qr
+    ->withLogo(file_get_contents(__DIR__ . '/logo.png'))  // bytes PNG cục bộ
+    ->withBorder('#145C58', 2);                           // màu, độ dày theo module
+
+echo '<img src="' . $styled->dataUrl() . '" alt="QR có logo và viền">';
+file_put_contents('qr-logo.png', $styled->png());
+file_put_contents('qr-logo.svg', $styled->svg());
+
+// Có thể dùng riêng logo hoặc viền, và đặt kích thước logo nhỏ hơn:
+$logoOnly = $qr->withLogo(file_get_contents(__DIR__ . '/logo.png'), 12);
+$borderOnly = $qr->withBorder('#C15539', 3);
+```
+
+- Vẫn không cần extension GD/Imagick hay API. `withLogo($pngBytes, $percent = 18)` nhận **dữ liệu ảnh PNG**, không nhận URL, tên file, SVG/JPEG. PNG không interlace, mỗi kênh 8 bit trở xuống, hỗ trợ RGB/RGBA, indexed, grayscale và transparency; tối đa 1.024 × 1.024 px, 2 MiB. Chỉ dùng đường dẫn tin cậy khi tự đọc file; thư viện không tải file từ mạng. Metadata và profile màu bị loại bỏ, logo giữ tỷ lệ và nền trong suốt được ghép trên nền trắng.
+- `$percent`: số nguyên 8–18% chiều rộng ma trận QR, **bao gồm đệm trắng một module** quanh logo. QR có logo tự dùng ECC H và chọn phiên bản QR đủ lớn để không đè các mẫu định vị/căn chỉnh; ma trận càng dày thì nên tăng kích thước ảnh hoặc giữ ảnh gốc khi in. Ví dụ ảnh trên 680 × 680 px ở scale 8.
+- `withBorder($color = '#145C58', $width = 2)`: màu HEX 6 chữ số, độ dày 1–8 module, viền luôn nằm **bên ngoài vùng trắng 4 module**. Không thay đổi màu các module đen/trắng.
+- Hai phương thức trả về QR mới; `$qr` cũ giữ nguyên. Không thay đổi số tài khoản, số tiền, payload, CRC. Tương thích cả `png()`, `svg()`, `base64()`, `dataUrl()`. API legacy vẫn xuất QR trơn, không đọc logo từ body HTTP.
+- Logo làm giảm mức dư sửa lỗi và khả năng quét còn phụ thuộc app, camera, kích thước in/hiển thị. Luôn kiểm thử với app ngân hàng/thiết bị đích; nếu khó quét hãy giảm logo, tăng kích thước ảnh hoặc dùng QR trơn.
+
+Tự tạo lại ảnh mẫu (logo VQ minh họa nguyên bản đi kèm):
+
+```bash
+php examples/render-styled-sample.php
+# build/demo/vietqr-styled-demo.png và build/demo/vietqr-styled-demo.svg
 ```
 
 ## Chuyển từ API cũ
@@ -180,4 +215,4 @@ CI kiểm thử PHP 7.4–8.5 với phiên bản dependency thấp và mới, fi
 
 ## Giấy phép
 
-[MIT](LICENSE) cho mã nguồn dự án. VietQR, NAPAS, tên/logo ngân hàng thuộc chủ sở hữu tương ứng, được nhắc đến với mục đích mô tả khả năng tương thích; không có logo thương mại đóng gói. Không tuyên bố chứng nhận NAPAS/EMVCo.
+[MIT](LICENSE) cho mã nguồn dự án. VietQR, NAPAS, tên/logo ngân hàng thuộc chủ sở hữu tương ứng, được nhắc đến với mục đích mô tả khả năng tương thích; không có logo ngân hàng/thương mại đóng gói; logo VQ trong ví dụ là minh họa nguyên bản. Không tuyên bố chứng nhận NAPAS/EMVCo.

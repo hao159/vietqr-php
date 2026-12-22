@@ -6,6 +6,8 @@ namespace Hao159\VietQR;
 
 use BaconQrCode\Encoder\ByteMatrix;
 use Hao159\VietQR\Internal\Renderer;
+use Hao159\VietQR\Internal\LogoImage;
+use Hao159\VietQR\Internal\StyledRenderer;
 use Hao159\VietQR\Internal\TransferPayload;
 
 /** A validated transfer payload. Generate any output without another network request. */
@@ -14,6 +16,10 @@ final class QrCode
     private string $payload;
     private array $parsed;
     private ?ByteMatrix $matrix = null;
+    private ?LogoImage $logo = null;
+    private int $logoPercent = StyledRenderer::MAX_LOGO_PERCENT;
+    private ?string $borderColor = null;
+    private int $borderWidth = 0;
 
     private function __construct(string $payload, array $parsed)
     {
@@ -41,10 +47,38 @@ final class QrCode
         return $this->parsed;
     }
 
+    /**
+     * Return a new QR with a center logo from raw PNG bytes, not a URL/path.
+     * The percent includes a one-module white inset. Original QR unchanged.
+     */
+    public function withLogo($pngBytes, $percent = StyledRenderer::MAX_LOGO_PERCENT): self
+    {
+        $percent = StyledRenderer::percent($percent);
+        $logo = LogoImage::fromPng($pngBytes);
+        $qr = clone $this;
+        $qr->logo = $logo;
+        $qr->logoPercent = $percent;
+        $qr->matrix = null;
+
+        return $qr;
+    }
+
+    /** Return a new QR with a colored frame outside the four white modules. */
+    public function withBorder($color = '#145C58', $width = 2): self
+    {
+        [$color, $width] = StyledRenderer::border($color, $width);
+        $qr = clone $this;
+        $qr->borderColor = $color;
+        $qr->borderWidth = $width;
+
+        return $qr;
+    }
+
     private function matrix(): ByteMatrix
     {
         if ($this->matrix === null) {
-            $this->matrix = Renderer::matrix($this->payload);
+            $this->matrix = $this->logo === null ? Renderer::matrix($this->payload)
+                : StyledRenderer::logoMatrix($this->payload, $this->logoPercent);
         }
 
         return $this->matrix;
@@ -54,12 +88,20 @@ final class QrCode
     {
         $scale = Renderer::scale($scale);
 
+        if ($this->logo !== null || $this->borderColor !== null) {
+            return StyledRenderer::png($this->matrix(), $scale, $this->logo, $this->logoPercent, $this->borderColor, $this->borderWidth);
+        }
+
         return Renderer::png($this->matrix(), $scale);
     }
 
     public function svg($scale = 8): string
     {
         $scale = Renderer::scale($scale);
+
+        if ($this->logo !== null || $this->borderColor !== null) {
+            return StyledRenderer::svg($this->matrix(), $scale, $this->logo, $this->logoPercent, $this->borderColor, $this->borderWidth);
+        }
 
         return Renderer::svg($this->matrix(), $scale);
     }

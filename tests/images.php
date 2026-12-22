@@ -30,3 +30,36 @@ foreach ($samples as $name => $qr) {
 }
 file_put_contents($dir . '/manifest.json', json_encode($manifest, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
 echo 'Generated ' . count($manifest) * 2 . " test images.\n";
+
+// Independent scanner coverage of every styling mode, at min/common module
+// sizes and a range of account/card/memo lengths. Nothing is sent to a bank.
+$logo = file_get_contents(dirname(__DIR__) . '/examples/demo-logo.png');
+$styledManifest = [];
+$styles = [
+    // name => [logoPercent (0 = no logo), borderColor (null = no border), borderWidth]
+    'frame' => [0, '#145C58', 2],
+    'logo' => [18, null, 0],
+    'both' => [18, '#123456', 8],
+    'small-logo' => [8, '#C15539', 1],
+];
+$samples['short'] = VietQR::create('VCB', '0');
+$samples['long'] = VietQR::create('VCB', str_repeat('A', 19), '9999999999999', str_repeat('a', 25),
+    ['billNumber' => str_repeat('B', 25), 'reference' => str_repeat('C', 25)]);
+foreach ($samples as $name => $qr) {
+    foreach ($styles as $style => $options) {
+        [$percent, $color, $border] = $options;
+        $styled = $percent === 0 ? $qr : $qr->withLogo($logo, $percent);
+        if ($color !== null) {
+            $styled = $styled->withBorder($color, $border);
+        }
+        foreach ([2, 8] as $scale) {
+            $base = 'styled-' . $name . '-' . $style . '-' . $scale;
+            file_put_contents($dir . '/' . $base . '.png', $styled->png($scale));
+            file_put_contents($dir . '/' . $base . '.svg', $styled->svg($scale));
+            $styledManifest[$base] = ['payload' => $qr->payload(), 'scale' => $scale, 'percent' => $percent,
+                'border' => $border, 'color' => $color];
+        }
+    }
+}
+file_put_contents($dir . '/styled-manifest.json', json_encode($styledManifest, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
+echo 'Generated ' . count($styledManifest) * 2 . " styled test images.\n";

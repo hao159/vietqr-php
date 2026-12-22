@@ -229,4 +229,6 @@ for ($i = 0; $i < 128; ++$i) {
     truth(!VietQR::isValid(substr($p, 0, -1) . ($p[strlen($p)-1] === '0' ? '1' : '0')), 'property mutated CRC');
 }
 
+require __DIR__ . '/logo.php';
+
 fwrite(STDOUT, "PASS: $tests checks\n");

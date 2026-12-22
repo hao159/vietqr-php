@@ -9,6 +9,7 @@ This package generates and parses offline transfer QR payloads. It **never submi
 - This library does not support ambiguous extra networks, convenience/tip fees, arbitrary Unicode or non-VND amounts; it rejects them instead of hiding details.
 - Keep PHP (especially legacy PHP 7.4/8.0), Composer and dependencies patched. Compatibility with an old interpreter is not a recommendation to deploy that interpreter.
 - Do not assume an offline list is proof that a bank/receiver is active. Verify and review any updated routing data. No automatic directory downloads.
+- Logo input accepts bounded raw PNG bytes only, not paths or URLs. The decoder discards metadata and re-encodes pixels, and rejects unsupported/corrupt PNGs, dimensions larger than 1,024 per side, and inputs larger than 2 MiB. Treat uploaded logos as untrusted: enforce request-size/rate limits and never pass untrusted filenames to your own file-reading code. Logos are visual branding, not proof of merchant or bank identity.
 - Use authentication, request-size/rate limits and HTTPS for any HTTP service built around this library; the sample endpoint is a loopback development example only.
 
 Report security issues privately using the repository's Security reporting facility if enabled, or ask the repository maintainer for a private contact channel. Do not include real financial identifiers in public issues or logs.

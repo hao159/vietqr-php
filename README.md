@@ -62,6 +62,22 @@ echo $qr->png();
 
 Ảnh mặc định là QR vuông trắng/đen, có vùng trống 4 module, độ phân giải nguyên pixel. Truyền số nguyên 2–16 vào `png($scale)`, `svg($scale)` hoặc `dataUrl('png', $scale)` để đổi pixel/module. Kích thước ảnh phụ thuộc độ dài payload. Không chèn logo làm giảm khả năng quét.
 
+### Ảnh QR thật được tạo bởi thư viện
+
+![QR VietQR mẫu được tạo trực tiếp từ PHP](docs/assets/vietqr-demo.png)
+
+- Ngân hàng: Vietcombank (970436)
+- Số tài khoản minh họa: `000000000000000`
+- Số tiền: 150.000 VND
+- Nội dung: `DEMO HD123`
+
+Ảnh PNG thật 392 × 392 px, được tạo bằng `VietQR::create()` và giải mã độc lập thành đúng nội dung. [Xem ảnh SVG](docs/assets/vietqr-demo.svg). Tài khoản toàn số 0 là dữ liệu giả, **không chuyển tiền**. Để tự sinh lại hai định dạng:
+
+```bash
+php examples/render-sample.php
+# build/demo/vietqr-demo.png và build/demo/vietqr-demo.svg
+```
+
 ## Chuyển từ API cũ
 
 Trước đây phải gọi POST với JSON body, giờ có thể truyền nguyên mảng PHP vào `VietQR::generateQR()`:

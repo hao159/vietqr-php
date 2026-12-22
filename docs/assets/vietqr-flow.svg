@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="410" viewBox="0 0 1100 410" role="img" aria-labelledby="title desc">
+  <title id="title">VietQR PHP — QR chuyển khoản offline</title>
+  <desc id="desc">Nhập thông tin chuyển khoản, tạo EMV TLV và CRC16 tại máy chủ PHP, xuất ảnh PNG hoặc SVG. Không gọi API hay cần API key.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0a1630"/><stop offset="1" stop-color="#143e46"/></linearGradient>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0l6 3-6 3" fill="none" stroke="#57cdb4" stroke-width="1.8"/></marker>
+  </defs>
+  <rect width="1100" height="410" rx="24" fill="url(#bg)"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif">
+    <text x="36" y="54" font-size="30" font-weight="700" fill="#f1f5f9">VietQR PHP</text>
+    <text x="36" y="84" font-size="16" fill="#b4d3d8">Tạo QR chuyển khoản ngay trên máy chủ của bạn</text>
+    <rect x="835" y="36" width="228" height="37" rx="18" fill="#234f47" stroke="#60dabc" stroke-opacity=".6"/>
+    <text x="949" y="60" font-size="13" text-anchor="middle" fill="#aaf2db" font-weight="700">OFFLINE · NO API KEY</text>
+    <g fill="#13263d" stroke="#3e6270">
+      <rect x="36" y="119" width="298" height="204" rx="16"/>
+      <rect x="401" y="119" width="298" height="204" rx="16"/>
+      <rect x="766" y="119" width="298" height="204" rx="16"/>
+    </g>
+    <g font-size="14" font-weight="bold" fill="#73debf">
+      <text x="57" y="149">01 · DỮ LIỆU</text>
+      <text x="422" y="149">02 · XỬ LÝ TẠI CHỖ</text>
+      <text x="787" y="149">03 · KẾT QUẢ</text>
+    </g>
+    <g font-size="14" fill="#a8b9cc">
+      <text x="57" y="183">Ngân hàng / BIN</text><text x="57" y="213">Số tài khoản</text>
+      <text x="57" y="243">Số tiền (tùy chọn)</text><text x="57" y="273">Nội dung</text>
+    </g>
+    <g font-size="14" fill="#f2f5f8" text-anchor="end" font-weight="600">
+      <text x="311" y="183">VCB</text><text x="311" y="213">Chuỗi ký tự</text>
+      <text x="311" y="243">150.000 VND</text><text x="311" y="273">HD123</text>
+    </g>
+    <g font-size="14" fill="#f0f4fa">
+      <text x="422" y="185">VietQR::create(...)</text>
+      <path d="M422 204H678" stroke="#486580"/>
+      <text x="422" y="228">EMV TLV + CRC16</text>
+      <text x="422" y="256">BaconQrCode → ma trận QR</text>
+      <text x="422" y="290" font-size="12" fill="#85cbbb">Không cần API / GD / Imagick</text>
+    </g>
+    <g font-size="15" font-weight="700" fill="#f1f5f9">
+      <text x="787" y="185">PNG</text><text x="861" y="185">SVG</text><text x="933" y="185">Base64</text>
+      <text x="787" y="229" font-size="14" fill="#b6c9d4">Hiển thị trên HTML hoặc tải ảnh</text>
+      <text x="787" y="258" font-size="14" fill="#b6c9d4">Đọc payload và kiểm CRC</text>
+      <text x="787" y="290" font-size="12" fill="#85cbbb">Hỗ trợ chuyển từ /v2/generate</text>
+    </g>
+    <g fill="none" stroke="#57cdb4" stroke-width="2" marker-end="url(#arrow)"><path d="M347 220H386"/><path d="M712 220H751"/></g>
+    <path stroke="#4d6c79" d="M36 348H1064"/>
+    <text x="36" y="379" fill="#c8d8de" font-size="13">Tạo mã QR không xác thực chủ tài khoản hoặc xác nhận thanh toán. Đối chiếu người nhận trên app ngân hàng.</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+{
+  "name": "hao159/vietqr-php",
+  "description": "Offline VietQR / NAPAS 247 bank transfer QR codes for PHP. Generate, parse, validate, and render PNG or SVG without an API key.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "vietqr",
+    "napas",
+    "vietnam",
+    "qr-code",
+    "bank-transfer",
+    "payment",
+    "emvco"
+  ],
+  "homepage": "https://github.com/hao159/vietqr-php",
+  "require": {
+    "php": ">=7.4 <9.0",
+    "ext-iconv": "*",
+    "ext-json": "*",
+    "ext-zlib": "*",
+    "bacon/bacon-qr-code": "^2.0.8 || ^3.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "Hao159\\VietQR\\": "src/"
+    }
+  },
+  "scripts": {
+    "test": [
+      "@php tests/run.php"
+    ],
+    "test:images": [
+      "@php tests/images.php"
+    ],
+    "lint": [
+      "@php tools/lint.php"
+    ]
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "support": {
+    "issues": "https://github.com/hao159/vietqr-php/issues",
+    "source": "https://github.com/hao159/vietqr-php"
+  }
+}

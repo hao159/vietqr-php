@@ -1,0 +1,5 @@
+/vendor/
+/.tooling/
+/build/
+/composer.lock
+/.phpunit.result.cache

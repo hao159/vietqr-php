@@ -1,0 +1,486 @@
+[
+  {
+    "bin": "168999",
+    "code": "CUBHCM",
+    "name": "CUBHCM",
+    "aliases": []
+  },
+  {
+    "bin": "422589",
+    "code": "CIMB",
+    "name": "CIMB",
+    "aliases": []
+  },
+  {
+    "bin": "458761",
+    "code": "HSBC",
+    "name": "HSBC",
+    "aliases": []
+  },
+  {
+    "bin": "533948",
+    "code": "CITIBANK",
+    "name": "Citibank",
+    "aliases": []
+  },
+  {
+    "bin": "546034",
+    "code": "CAKE",
+    "name": "Cake",
+    "aliases": []
+  },
+  {
+    "bin": "546035",
+    "code": "UBANK",
+    "name": "Ubank",
+    "aliases": []
+  },
+  {
+    "bin": "555666",
+    "code": "BIDC",
+    "name": "BIDC",
+    "aliases": []
+  },
+  {
+    "bin": "668888",
+    "code": "KBANK",
+    "name": "KBank",
+    "aliases": []
+  },
+  {
+    "bin": "796500",
+    "code": "DBS",
+    "name": "DBSBank",
+    "aliases": []
+  },
+  {
+    "bin": "801011",
+    "code": "NHB-HN",
+    "name": "Nonghyup",
+    "aliases": []
+  },
+  {
+    "bin": "963326",
+    "code": "TNEX",
+    "name": "TNEX",
+    "aliases": []
+  },
+  {
+    "bin": "963388",
+    "code": "TIMO",
+    "name": "Timo",
+    "aliases": []
+  },
+  {
+    "bin": "963666",
+    "code": "BNP-HCM",
+    "name": "BNP HCM",
+    "aliases": []
+  },
+  {
+    "bin": "963668",
+    "code": "BNP-HN",
+    "name": "BNP HN",
+    "aliases": []
+  },
+  {
+    "bin": "963669",
+    "code": "ICBC",
+    "name": "ICBC",
+    "aliases": []
+  },
+  {
+    "bin": "963686",
+    "code": "ESUN",
+    "name": "ESUN",
+    "aliases": []
+  },
+  {
+    "bin": "963688",
+    "code": "BOCHK",
+    "name": "BOCHK",
+    "aliases": []
+  },
+  {
+    "bin": "970400",
+    "code": "SGICB",
+    "name": "SaigonBank",
+    "aliases": []
+  },
+  {
+    "bin": "970403",
+    "code": "STB",
+    "name": "Sacombank",
+    "aliases": []
+  },
+  {
+    "bin": "970405",
+    "code": "VBA",
+    "name": "Agribank",
+    "aliases": [
+      "AGR"
+    ]
+  },
+  {
+    "bin": "970406",
+    "code": "VIKKI",
+    "name": "Vikki",
+    "aliases": [
+      "DongABank",
+      "DAB"
+    ]
+  },
+  {
+    "bin": "970407",
+    "code": "TCB",
+    "name": "Techcombank",
+    "aliases": []
+  },
+  {
+    "bin": "970408",
+    "code": "GPB",
+    "name": "GPBank",
+    "aliases": []
+  },
+  {
+    "bin": "970409",
+    "code": "BAB",
+    "name": "BacABank",
+    "aliases": []
+  },
+  {
+    "bin": "970410",
+    "code": "SCVN",
+    "name": "StandardChartered",
+    "aliases": []
+  },
+  {
+    "bin": "970412",
+    "code": "PVCB",
+    "name": "PVcomBank",
+    "aliases": []
+  },
+  {
+    "bin": "970414",
+    "code": "MBV",
+    "name": "MBV",
+    "aliases": [
+      "OceanBank",
+      "OJB"
+    ]
+  },
+  {
+    "bin": "970415",
+    "code": "ICB",
+    "name": "VietinBank",
+    "aliases": []
+  },
+  {
+    "bin": "970416",
+    "code": "ACB",
+    "name": "ACB",
+    "aliases": []
+  },
+  {
+    "bin": "970418",
+    "code": "BIDV",
+    "name": "BIDV",
+    "aliases": []
+  },
+  {
+    "bin": "970419",
+    "code": "NCB",
+    "name": "NCB",
+    "aliases": [
+      "NVB"
+    ]
+  },
+  {
+    "bin": "970421",
+    "code": "VRB",
+    "name": "VRB",
+    "aliases": []
+  },
+  {
+    "bin": "970422",
+    "code": "MB",
+    "name": "MBBank",
+    "aliases": []
+  },
+  {
+    "bin": "970423",
+    "code": "TPB",
+    "name": "TPBank",
+    "aliases": []
+  },
+  {
+    "bin": "970424",
+    "code": "SHBVN",
+    "name": "ShinhanBank",
+    "aliases": []
+  },
+  {
+    "bin": "970425",
+    "code": "ABB",
+    "name": "ABBank",
+    "aliases": []
+  },
+  {
+    "bin": "970426",
+    "code": "MSB",
+    "name": "MSB",
+    "aliases": [
+      "MaritimeBank"
+    ]
+  },
+  {
+    "bin": "970427",
+    "code": "VAB",
+    "name": "VietABank",
+    "aliases": []
+  },
+  {
+    "bin": "970428",
+    "code": "NAB",
+    "name": "NamABank",
+    "aliases": []
+  },
+  {
+    "bin": "970429",
+    "code": "SCB",
+    "name": "SCB",
+    "aliases": []
+  },
+  {
+    "bin": "970430",
+    "code": "PGB",
+    "name": "PGBank",
+    "aliases": []
+  },
+  {
+    "bin": "970431",
+    "code": "EIB",
+    "name": "Eximbank",
+    "aliases": []
+  },
+  {
+    "bin": "970432",
+    "code": "VPB",
+    "name": "VPBank",
+    "aliases": []
+  },
+  {
+    "bin": "970433",
+    "code": "VIETBANK",
+    "name": "VietBank",
+    "aliases": []
+  },
+  {
+    "bin": "970434",
+    "code": "IVB",
+    "name": "IndovinaBank",
+    "aliases": []
+  },
+  {
+    "bin": "970436",
+    "code": "VCB",
+    "name": "Vietcombank",
+    "aliases": []
+  },
+  {
+    "bin": "970437",
+    "code": "HDB",
+    "name": "HDBank",
+    "aliases": []
+  },
+  {
+    "bin": "970438",
+    "code": "BVB",
+    "name": "BaoVietBank",
+    "aliases": []
+  },
+  {
+    "bin": "970439",
+    "code": "PBVN",
+    "name": "PublicBank",
+    "aliases": []
+  },
+  {
+    "bin": "970440",
+    "code": "SEAB",
+    "name": "SeABank",
+    "aliases": []
+  },
+  {
+    "bin": "970441",
+    "code": "VIB",
+    "name": "VIB",
+    "aliases": []
+  },
+  {
+    "bin": "970442",
+    "code": "HLBVN",
+    "name": "HongLeong",
+    "aliases": []
+  },
+  {
+    "bin": "970443",
+    "code": "SHB",
+    "name": "SHB",
+    "aliases": []
+  },
+  {
+    "bin": "970444",
+    "code": "CBB",
+    "name": "CBBank",
+    "aliases": [
+      "Vietcombank Neo"
+    ]
+  },
+  {
+    "bin": "970446",
+    "code": "COOPBANK",
+    "name": "Co-opBank",
+    "aliases": []
+  },
+  {
+    "bin": "970448",
+    "code": "OCB",
+    "name": "OCB",
+    "aliases": []
+  },
+  {
+    "bin": "970449",
+    "code": "LPB",
+    "name": "LPBank",
+    "aliases": [
+      "LienVietPostBank"
+    ]
+  },
+  {
+    "bin": "970452",
+    "code": "KLB",
+    "name": "KienLongBank",
+    "aliases": []
+  },
+  {
+    "bin": "970454",
+    "code": "VCCB",
+    "name": "VietCapitalBank",
+    "aliases": [
+      "BVBank"
+    ]
+  },
+  {
+    "bin": "970455",
+    "code": "IBK-HN",
+    "name": "IBKHN",
+    "aliases": []
+  },
+  {
+    "bin": "970456",
+    "code": "IBK-HCM",
+    "name": "IBKHCM",
+    "aliases": []
+  },
+  {
+    "bin": "970457",
+    "code": "WVN",
+    "name": "Woori",
+    "aliases": []
+  },
+  {
+    "bin": "970458",
+    "code": "UOB",
+    "name": "UnitedOverseas",
+    "aliases": []
+  },
+  {
+    "bin": "970462",
+    "code": "KBHN",
+    "name": "KookminHN",
+    "aliases": []
+  },
+  {
+    "bin": "970463",
+    "code": "KBHCM",
+    "name": "KookminHCM",
+    "aliases": []
+  },
+  {
+    "bin": "970465",
+    "code": "BSP",
+    "name": "BSP",
+    "aliases": [
+      "SinoPac HCM"
+    ]
+  },
+  {
+    "bin": "970466",
+    "code": "KEBHANAHCM",
+    "name": "KEBHanaHCM",
+    "aliases": []
+  },
+  {
+    "bin": "970467",
+    "code": "KEBHANAHN",
+    "name": "KEBHanaHN",
+    "aliases": []
+  },
+  {
+    "bin": "971005",
+    "code": "VTLMONEY",
+    "name": "ViettelMoney",
+    "aliases": []
+  },
+  {
+    "bin": "971011",
+    "code": "VNPTMONEY",
+    "name": "VNPTMoney",
+    "aliases": []
+  },
+  {
+    "bin": "971022",
+    "code": "BAOKIM",
+    "name": "BaoKim",
+    "aliases": [
+      "VICASSO"
+    ]
+  },
+  {
+    "bin": "971025",
+    "code": "MOMO",
+    "name": "MoMo",
+    "aliases": []
+  },
+  {
+    "bin": "971032",
+    "code": "MVAS",
+    "name": "MVAS",
+    "aliases": []
+  },
+  {
+    "bin": "971101",
+    "code": "ZALOPAY",
+    "name": "ZaloPay",
+    "aliases": []
+  },
+  {
+    "bin": "971133",
+    "code": "PVDB",
+    "name": "PVcomBank Pay",
+    "aliases": []
+  },
+  {
+    "bin": "977777",
+    "code": "MAFC",
+    "name": "MAFC",
+    "aliases": []
+  },
+  {
+    "bin": "999888",
+    "code": "VBSP",
+    "name": "VBSP",
+    "aliases": []
+  }
+]

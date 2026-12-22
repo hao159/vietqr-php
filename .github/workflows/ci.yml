@@ -1,0 +1,54 @@
+name: PHP CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: PHP ${{ matrix.php }} · ${{ matrix.dependencies }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+        dependencies: ['latest']
+        include:
+          - php: '7.4'
+            dependencies: 'lowest'
+          - php: '8.4'
+            dependencies: 'lowest'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PHP and Composer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: iconv, json, zlib
+          coverage: none
+          tools: composer:2
+      - name: Validate package metadata
+        run: composer validate --strict
+      - name: Resolve dependencies
+        run: |
+          if [ "${{ matrix.dependencies }}" = "lowest" ]; then
+            composer update --prefer-lowest --prefer-stable --no-interaction --no-progress
+          else
+            composer update --prefer-stable --no-interaction --no-progress
+          fi
+      - name: Audit dependencies
+        run: composer audit --locked
+      - name: Syntax check
+        run: composer lint
+      - name: Test payload, parser, compatibility, boundaries and bank data
+        run: composer test
+      - name: Make PNG & SVG samples
+        run: composer test:images
+      - name: Install independent QR decoder (test only)
+        run: sudo apt-get update && sudo apt-get install -y zbar-tools librsvg2-bin
+      - name: Decode real QR images and cross-check CRC
+        run: python3 tools/verify_images.py

@@ -1,0 +1,9 @@
+# Bank routing alias snapshot
+
+- Snapshot reviewed 2026-12-21: 77 distinct six-digit QR routing identifiers.
+- Primary references: [State Bank of Vietnam, letter 1589/NHNN-TT, 05 March 2024 (BINs issued through 31 December 2023)](https://sbv.gov.vn/documents/d/sbv_portal/566440) and [VietQR.io's public QR bank routing directory](https://www.vietqr.io/api-bank/demo), consulted 2026-12-21.
+- Only factual routing identifiers and common abbreviations/short names are included; no logo images, marketing descriptions, account data or copied API response. The MIT license covers original project code and not third-party marks.
+- Some providers publish a separate QR-routing ID from their issued-card BIN. In the directory `CIMB` and `MAFC` resolve to the QR routing IDs listed by VietQR.io, not the SBV's issued-card numbers. The caller may pass any verified six-digit BIN explicitly; we do **not** infer an unknown recipient's bank from a card prefix or account.
+- One BIN can have multiple names. These are aliases on one record, not duplicate entries: `BAOKIM` and `VICASSO` are an example. Renamed institutions may retain older aliases; verify with your bank for actual use.
+- Presence in this directory **does not** imply active transfer support, account validity, or bank certification. Banks may merge, rebrand or change routing. Verify details through your banking app before transferring.
+- To update, edit `banks.json` with independently checked facts, and run `composer test`. The constructor rejects ambiguous aliases and duplicates. Apps can keep their own reviewed JSON and instantiate `new BankDirectory($entries)`, then pass its `resolve()` result to `VietQR::create()`. No runtime network call and no background update are performed. Never install an unreviewed directory from a third party.
